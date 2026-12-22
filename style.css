@@ -53,7 +53,7 @@
 :root {
   --font: "Hanken Grotesk", system-ui, sans-serif;
   --size: 1.125rem;   /* one size for everything */
-  --column: 36rem;    /* width of the text */
+  --column: 32rem;    /* width of the text */
   --label: 8.5em;     /* width of the left-hand labels */
   --gap: 2.5rem;      /* space between labels and values; the timeline runs down it */
 }
@@ -100,23 +100,30 @@ p {
   text-wrap: pretty;
 }
 
-/* Header: name on the left; Twitter, LinkedIn and the light / dark
-   button on the right. */
+/* Header: on the same grid as the timeline below it. The name sits over
+   the labels, the links start where the values start, and the light /
+   dark button sits on the right edge of the column. */
 
 header {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: var(--label) 1fr;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
+  gap: 0.5rem var(--gap);
   margin-bottom: clamp(2.5rem, 8vh, 4rem);
 }
 
-.tools,
-.social {
+.tools {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1.5rem;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
 }
 
 /* Light / dark button. The negative margins keep the icon flush with the
@@ -297,14 +304,19 @@ a:focus-visible {
   color: var(--bg);
 }
 
-/* Phones: labels sit above their values, and the timeline moves to the
-   left edge with the text indented beside it. */
+/* Phones: the links go on their own line under the name, labels sit above
+   their values, and the timeline markers sit on the left edge of the
+   column, with the text the same distance from them as on a laptop. */
 
 @media (max-width: 40rem) {
-  .tl li {
-    --spine: 0.5rem;
+  header {
     grid-template-columns: 1fr;
-    padding: 0 0 1rem 1.75rem;
+  }
+
+  .tl li {
+    --spine: 0.25rem;
+    grid-template-columns: 1fr;
+    padding: 0 0 1rem 1.5rem;
   }
 
   .section {
