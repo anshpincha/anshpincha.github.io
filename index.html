@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ansh Pincha</title>
+  <meta name="description" content="Ansh Pincha's personal site.">
+  <link rel="canonical" href="https://anshpincha.github.io/">
+
+  <!-- How the link looks when shared (X, LinkedIn, iMessage, Slack...). -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anshpincha.github.io/">
+  <meta property="og:site_name" content="Ansh Pincha">
+  <meta property="og:title" content="Ansh Pincha">
+  <meta property="og:description" content="Ansh Pincha's personal site.">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Tells search engines the site's name, and which profiles are yours. -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Ansh Pincha",
+          "url": "https://anshpincha.github.io/"
+        },
+        {
+          "@type": "Person",
+          "name": "Ansh Pincha",
+          "url": "https://anshpincha.github.io/",
+          "sameAs": [
+            "https://x.com/anshpincha",
+            "https://www.linkedin.com/in/anshpincha",
+            "https://anshpincha.substack.com"
+          ]
+        }
+      ]
+    }
+  </script>
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Light or dark: follow the system unless the visitor has picked one.
+    try {
+      var mode = localStorage.getItem("mode");
+      if (mode === "light" || mode === "dark") document.documentElement.dataset.mode = mode;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <button class="mode" type="button" aria-label="Switch colour mode">
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/>
+    </svg>
+  </button>
+
+  <div class="page">
+    <header>
+      <h1>Ansh Pincha</h1>
+      <nav class="social" aria-label="Elsewhere">
+        <a href="https://x.com/anshpincha" target="_blank" rel="me noopener">X</a>
+        <a href="https://www.linkedin.com/in/anshpincha" target="_blank" rel="me noopener">LinkedIn</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="intro">20 years old.</p>
+
+      <ol class="tl" aria-label="History">
+        <li class="now"><span class="when">Now</span><span>Towards Kardashev I</span></li>
+        <li><span class="when">Before</span><span>Quantitative Trading @&nbsp;Jane&nbsp;Street</span></li>
+        <li><span class="when">Even before</span><span>Research @&nbsp;UChicago</span></li>
+        <li><span class="when">Way before</span><span>Research @&nbsp;Warwick</span></li>
+        <li><span class="when">Back in the day</span><span>Research @&nbsp;IIT&nbsp;Madras</span></li>
+      </ol>
+
+      <section class="section" aria-labelledby="projects">
+        <h2 id="projects">Projects</h2>
+        <ul class="items">
+          <li>
+            <a href="https://anshpincha.github.io/engineering-index/" target="_blank" rel="noopener">Engineering Index</a>
+            <p>A state-of-the-world for AI in physical engineering and manufacturing.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="writing">
+        <h2 id="writing">Writing</h2>
+        <!--
+          Once you publish, replace the Substack item with one <li> per post,
+          newest first:
+
+          <li>
+            <a href="https://anshpincha.substack.com/p/..." target="_blank" rel="noopener">Post title</a>
+            <p>January 2027</p>
+          </li>
+        -->
+        <ul class="items">
+          <li>
+            <a href="https://anshpincha.substack.com" target="_blank" rel="me noopener">Substack</a>
+            <p>No posts yet.</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.querySelector(".mode");
+      var system = matchMedia("(prefers-color-scheme: dark)");
+
+      function current() {
+        return root.dataset.mode || (system.matches ? "dark" : "light");
+      }
+      function label() {
+        var next = current() === "dark" ? "light" : "dark";
+        button.setAttribute("aria-label", "Switch to " + next + " mode");
+        button.title = "Switch to " + next + " mode";
+      }
+
+      button.addEventListener("click", function () {
+        var next = current() === "dark" ? "light" : "dark";
+        // Picking what the system already shows means "follow the system" again.
+        var matchesSystem = next === (system.matches ? "dark" : "light");
+        try {
+          if (matchesSystem) localStorage.removeItem("mode");
+          else localStorage.setItem("mode", next);
+        } catch (e) {}
+        if (matchesSystem) delete root.dataset.mode;
+        else root.dataset.mode = next;
+        label();
+      });
+      system.addEventListener("change", label);
+      label();
+    })();
+  </script>
+</body>
+</html>
