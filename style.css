@@ -170,6 +170,11 @@ header {
   margin-top: 3rem;
 }
 
+/* Whatever comes first under the header needs no extra space above it. */
+main > :first-child {
+  margin-top: 0;
+}
+
 .tl li {
   --spine: calc(var(--label) + var(--gap) / 2);
   position: relative;
