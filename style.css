@@ -54,7 +54,7 @@
   --font: "Hanken Grotesk", system-ui, sans-serif;
   --size: 1.125rem;   /* one size for everything */
   --column: 36rem;    /* width of the text */
-  --label: 9.5rem;    /* width of the left-hand labels */
+  --label: 8.5em;     /* width of the left-hand labels */
   --gap: 2.5rem;      /* space between labels and values; the timeline runs down it */
 }
 
@@ -199,8 +199,8 @@ main > :first-child {
   content: "";
   position: absolute;
   left: calc(var(--spine) - 0.5px);
-  top: 0.9rem;
-  bottom: -0.9rem;
+  top: 0.8em;     /* middle of the first line (line-height 1.6) */
+  bottom: -0.8em;
   width: 1px;
   background: var(--line);
 }
@@ -215,7 +215,7 @@ main > :first-child {
   position: absolute;
   z-index: 1;
   left: calc(var(--spine) - 0.25rem);
-  top: 0.65rem;
+  top: calc(0.8em - 0.25rem);
   width: 0.5rem;
   height: 0.5rem;
   border: 1.5px solid var(--muted);
