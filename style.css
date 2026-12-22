@@ -231,7 +231,8 @@ main > :first-child {
     0 0 1.25rem 0.3rem var(--glow);
 }
 
-/* Projects and Writing: label on the left, items on the right. */
+/* Sections such as Writing (commented out in index.html until there are
+   posts): label on the left, items on the right. */
 
 .section {
   display: grid;
