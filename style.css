@@ -6,43 +6,41 @@
 }
 
 /* ------------------------------------------------------------------
-   Colours: cream in light mode, ink in dark mode, following the
-   visitor's system setting until they press the button in the corner,
-   which sets data-mode on <html>.
+   Colours: charcoal on cream in light mode, cream on charcoal in dark
+   mode, and nothing else. They follow the visitor's system setting
+   until they press the light / dark button, which sets data-mode on
+   <html>. --glow is the soft halo around the "Now" dot.
    ------------------------------------------------------------------ */
 
 :root {
-  --bg: #f4eee1;
-  --fg: #121014;
-  --muted: #6b6458;
-  --line: #e0d7c5;
-  --accent: #6d28d9;
-  --glow: rgb(139 92 246 / 0.55);
-  --haze: rgb(139 92 246 / 0.14);
+  --bg: #f3ede0;
+  --fg: #1e1d1b;
+  --muted: #6f695e;
+  --line: #ddd5c4;
+  --accent: #1e1d1b;
+  --glow: rgb(30 29 27 / 0.18);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode="light"]) {
-    --bg: #0e0d11;
-    --fg: #f1ead9;
-    --muted: #8f8a9a;
-    --line: #2a2731;
-    --accent: #b69cff;
-    --glow: rgb(150 110 255 / 0.65);
-    --haze: rgb(124 77 255 / 0.16);
+    --bg: #1e1d1b;
+    --fg: #f3ede0;
+    --muted: #a7a194;
+    --line: #34322f;
+    --accent: #f3ede0;
+    --glow: rgb(243 237 224 / 0.3);
     color-scheme: dark;
   }
 }
 
 :root[data-mode="dark"] {
-  --bg: #0e0d11;
-  --fg: #f1ead9;
-  --muted: #8f8a9a;
-  --line: #2a2731;
-  --accent: #b69cff;
-  --glow: rgb(150 110 255 / 0.65);
-  --haze: rgb(124 77 255 / 0.16);
+  --bg: #1e1d1b;
+  --fg: #f3ede0;
+  --muted: #a7a194;
+  --line: #34322f;
+  --accent: #f3ede0;
+  --glow: rgb(243 237 224 / 0.3);
   color-scheme: dark;
 }
 
@@ -73,10 +71,7 @@ html {
 
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(64rem 30rem at 50% -12rem, var(--haze), transparent 72%)
-    no-repeat,
-    var(--bg);
+  background: var(--bg);
   color: var(--fg);
   font: 400 var(--size) / 1.6 var(--font);
   -webkit-font-smoothing: antialiased;
@@ -141,7 +136,7 @@ header {
   background: none;
   color: var(--muted);
   cursor: pointer;
-  transition: color 0.2s ease, filter 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .mode svg {
@@ -152,7 +147,6 @@ header {
 
 .mode:hover {
   color: var(--accent);
-  filter: drop-shadow(0 0 0.4rem var(--glow));
 }
 
 .mode:focus-visible {
@@ -216,7 +210,7 @@ main > :first-child {
   display: none;
 }
 
-/* The markers: hollow for the past, glowing for now. */
+/* The markers: hollow for the past, filled with a soft glow for now. */
 .tl li::before {
   content: "";
   position: absolute;
@@ -234,8 +228,8 @@ main > :first-child {
   border-color: var(--accent);
   background: var(--accent);
   box-shadow:
-    0 0 0.35rem 0.05rem var(--glow),
-    0 0 1.25rem 0.3rem var(--glow);
+    0 0 0.3rem 0.05rem var(--glow),
+    0 0 0.9rem 0.2rem var(--glow);
 }
 
 /* Sections such as Writing (commented out in index.html until there are
@@ -277,7 +271,6 @@ a {
   text-underline-offset: 0.22em;
   transition:
     color 0.2s ease,
-    text-shadow 0.2s ease,
     text-decoration-color 0.2s ease;
 }
 
@@ -290,7 +283,6 @@ a:hover,
 .social a:hover {
   color: var(--accent);
   text-decoration-color: currentColor;
-  text-shadow: 0 0 0.9em var(--glow);
 }
 
 a:focus-visible {
