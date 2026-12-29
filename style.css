@@ -16,10 +16,10 @@
 }
 
 /* ------------------------------------------------------------------
-   Colours. Light: white with the faintest warmth of papyrus. Dark:
-   black with a faint cool blue in it, the opposite of the papyrus.
-   They follow the visitor's system setting until they press the
-   light / dark button, which sets data-mode on <html>.
+   Colours. Light (the default): white with a warmth of papyrus. Dark,
+   when the visitor presses the light / dark button: black with a cool
+   blue in it, the opposite of the papyrus. The button sets
+   data-mode="dark" on <html> and remembers the choice.
    ------------------------------------------------------------------ */
 
 :root {
@@ -29,19 +29,6 @@
   --glory: #6d28d9;                    /* the glowing word on the glory page */
   --glow: rgb(139 92 246 / 0.5);
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-mode="light"]) {
-    --bg: #0a0f1a;
-    --fg: #ebe8e1;
-    --muted: #8a92a2;
-  --glory: #c4b0ff;
-  --glow: rgb(150 110 255 / 0.85);
-    --glory: #c4b0ff;
-    --glow: rgb(150 110 255 / 0.85);
-    color-scheme: dark;
-  }
 }
 
 :root[data-mode="dark"] {
@@ -182,12 +169,6 @@ header {
 /* The icon turns over in dark mode. */
 :root[data-mode="dark"] .mode svg {
   transform: rotate(180deg);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-mode="light"]) .mode svg {
-    transform: rotate(180deg);
-  }
 }
 
 /* The text */

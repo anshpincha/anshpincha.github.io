@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <title>Ansh Pincha</title>
   <meta name="description" content="Ansh Pincha's personal site.">
   <link rel="canonical" href="https://anshpincha.github.io/">
@@ -44,10 +44,9 @@
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>
-    // Light or dark: follow the system unless the visitor has picked one.
+    // Light unless the visitor has picked dark before.
     try {
-      var mode = localStorage.getItem("mode");
-      if (mode === "light" || mode === "dark") document.documentElement.dataset.mode = mode;
+      if (localStorage.getItem("mode") === "dark") document.documentElement.dataset.mode = "dark";
     } catch (e) {}
   </script>
 </head>
@@ -72,18 +71,18 @@
 
     <main>
       <section class="intro" aria-label="Introduction">
-        <p>Hi! Here’s my background in less than 60 seconds: kicked things off playing competitive Fortnite at&nbsp;13. Unfortunately couldn’t make it pro. So, dabbled in some competitive maths in high school, placing top 20 in India once and top 10 twice. Graduated high school as valedictorian at 16, ranking 4th in India. I took a year out to do some maths research and play some chess. Generalised some modular congruences and became a <a href="https://worldchess.com/@anshpincha9594" target="_blank" rel="noopener">FIDE OA International Master</a>.</p>
+        <p>Hi! Here’s my background in less than 60 seconds: kicked things off playing competitive Fortnite at&nbsp;13. Unfortunately couldn’t make it pro. So, dabbled in some competitive maths in high school, placing top 20 in India once and top 10 twice. Graduated high school as valedictorian at 16, ranking 4th in India. I took a year out to do some maths research and play some chess. I worked on generalising modular congruences for primality testing, asymptotics of expected real zeros of random polynomials, and became a <a href="https://ratings.fide.com/profile/366109312" target="_blank" rel="noopener">FIDE OA International Master</a>.</p>
 
-        <p>Came to the United Kingdom to realise my passion for maths. Spent my first year at university doing more research trying to break sports betting. Made money. Got banned. Decided to try the real markets and joined <a href="https://www.janestreet.com/" target="_blank" rel="noopener">Jane Street</a> as a quantitative trading intern at 19. Smashed some buttons and made some trades (around the time Jane Street lost ~$15&nbsp;billion in one month). I signed an NDA&nbsp;🤐.</p>
+        <p>Came to the United Kingdom to realise my passion for maths. Spent my first year at university doing more research trying to break sports betting. Made money. Got banned. My research transformed into minimum regularity for identifiability in non-parametric latent variable models. Soon after, I decided to try the real markets and joined <a href="https://www.janestreet.com/" target="_blank" rel="noopener">Jane Street</a> as a quantitative trading intern at 19. Smashed some buttons and made some trades (around the time Jane Street lost ~$15&nbsp;billion in one month). I signed an NDA&nbsp;🤐.</p>
 
-        <!-- To make "Apply here" a link: <a href="URL" target="_blank" rel="noopener">Apply here</a>. -->
-        <p>Since then, I’ve been very excited about industrial intelligence. I co-founded Parable with my twin brother, <a href="https://yashpincha.com" target="_blank" rel="noopener">Yash Pincha</a>. If changing what gets built in the world sounds interesting to you, we invite talented people to spend 1 week at our London office, all expenses paid + a stipend. Apply here.</p>
+        <!-- "Apply here" goes nowhere yet: replace the # with the application link, and add target="_blank" rel="noopener" to open it in a new tab. -->
+        <p>Since then, I’ve been very excited about industrial intelligence. I co-founded Parable with my twin brother, <a href="https://yashpincha.com" target="_blank" rel="noopener">Yash Pincha</a>, to build the autonomous engineer and the autonomous factory. If changing what gets built in the world sounds interesting to you, we invite talented people to spend 1 week at our London office, all expenses paid + a stipend. <a href="#">Apply here</a>.</p>
       </section>
 
       <section class="beliefs" aria-labelledby="beliefs-heading">
         <h2 id="beliefs-heading">Some things I firmly believe:</h2>
         <ol>
-          <li>I have been lucky to have figured out the meaning of life at 20. Objectively, it is to understand what you want macroscopically and to do whatever you can to make it happen. There is no right answer for what you want, only the right intensity in getting it. It can be as simple as “family”. But do everything you can to have a <span class="nowrap">1-of-1</span> family. For me, I want <a href="/glory/">glory</a>.</li>
+          <li>I have been lucky to have figured out the meaning of life at 20. Objectively, it is to understand what you want macroscopically and to do whatever you can to make it happen. It can be as simple as painting. But do everything you can to be a <span class="nowrap">1-of-1</span> painter. There is no right answer for what you want, only the right intensity in getting it. For me, I want <a href="/glory/">glory</a>.</li>
           <li>Mild narcissism is good.</li>
           <li>If you have the privilege of capability, it is your responsibility to exploit it to its fullest extent.</li>
           <li>The Kardashev Scale is a great normative vector for civilisation.</li>
@@ -142,10 +141,9 @@
     (function () {
       var root = document.documentElement;
       var button = document.querySelector(".mode");
-      var system = matchMedia("(prefers-color-scheme: dark)");
 
       function current() {
-        return root.dataset.mode || (system.matches ? "dark" : "light");
+        return root.dataset.mode === "dark" ? "dark" : "light";
       }
       function label() {
         var next = current() === "dark" ? "light" : "dark";
@@ -153,19 +151,17 @@
         button.title = "Switch to " + next + " mode";
       }
 
+      // Light is the default; only a choice of dark is remembered.
       button.addEventListener("click", function () {
         var next = current() === "dark" ? "light" : "dark";
-        // Picking what the system already shows means "follow the system" again.
-        var matchesSystem = next === (system.matches ? "dark" : "light");
         try {
-          if (matchesSystem) localStorage.removeItem("mode");
-          else localStorage.setItem("mode", next);
+          if (next === "dark") localStorage.setItem("mode", "dark");
+          else localStorage.removeItem("mode");
         } catch (e) {}
-        if (matchesSystem) delete root.dataset.mode;
-        else root.dataset.mode = next;
+        if (next === "dark") root.dataset.mode = "dark";
+        else delete root.dataset.mode;
         label();
       });
-      system.addEventListener("change", label);
       label();
     })();
 

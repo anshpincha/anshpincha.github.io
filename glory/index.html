@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <title>Glory · Ansh Pincha</title>
   <meta name="description" content="Thomas Hobbes compares the passions to a race: the end of chapter 9 of The Elements of Law (1640).">
   <link rel="canonical" href="https://anshpincha.github.io/glory/">
@@ -18,10 +18,9 @@
   <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <script>
-    // Light or dark: follow the system unless the visitor has picked one.
+    // Light unless the visitor has picked dark before.
     try {
-      var mode = localStorage.getItem("mode");
-      if (mode === "light" || mode === "dark") document.documentElement.dataset.mode = mode;
+      if (localStorage.getItem("mode") === "dark") document.documentElement.dataset.mode = "dark";
     } catch (e) {}
   </script>
 </head>
@@ -89,10 +88,9 @@
     (function () {
       var root = document.documentElement;
       var button = document.querySelector(".mode");
-      var system = matchMedia("(prefers-color-scheme: dark)");
 
       function current() {
-        return root.dataset.mode || (system.matches ? "dark" : "light");
+        return root.dataset.mode === "dark" ? "dark" : "light";
       }
       function label() {
         var next = current() === "dark" ? "light" : "dark";
@@ -100,19 +98,17 @@
         button.title = "Switch to " + next + " mode";
       }
 
+      // Light is the default; only a choice of dark is remembered.
       button.addEventListener("click", function () {
         var next = current() === "dark" ? "light" : "dark";
-        // Picking what the system already shows means "follow the system" again.
-        var matchesSystem = next === (system.matches ? "dark" : "light");
         try {
-          if (matchesSystem) localStorage.removeItem("mode");
-          else localStorage.setItem("mode", next);
+          if (next === "dark") localStorage.setItem("mode", "dark");
+          else localStorage.removeItem("mode");
         } catch (e) {}
-        if (matchesSystem) delete root.dataset.mode;
-        else root.dataset.mode = next;
+        if (next === "dark") root.dataset.mode = "dark";
+        else delete root.dataset.mode;
         label();
       });
-      system.addEventListener("change", label);
       label();
     })();
   </script>
