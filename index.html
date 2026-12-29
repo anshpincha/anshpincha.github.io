@@ -40,8 +40,8 @@
     }
   </script>
 
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>
     // Light or dark: follow the system unless the visitor has picked one.
@@ -53,10 +53,10 @@
 </head>
 <body>
   <div class="page">
-    <header>
-      <h1>Ansh Pincha</h1>
+    <header class="masthead">
+      <h1 class="name">Ansh Pincha</h1>
       <div class="tools">
-        <nav class="social" aria-label="Elsewhere">
+        <nav class="links" aria-label="Elsewhere">
           <a href="https://anshpincha.github.io/p-takeoff/" target="_blank" rel="noopener">p(takeoff)</a>
           <a href="https://x.com/anshpincha" target="_blank" rel="me noopener">Twitter</a>
           <a href="https://www.linkedin.com/in/anshpincha" target="_blank" rel="me noopener">LinkedIn</a>
@@ -71,27 +71,68 @@
     </header>
 
     <main>
-      <ol class="tl" aria-label="History">
-        <li class="now"><span class="when">Now</span><span>Towards Kardashev I</span></li>
-        <li><span class="when">Before</span><span>Quant Trading @&nbsp;Jane&nbsp;Street</span></li>
-        <li><span class="when">Even before</span><span>Research @&nbsp;UChicago</span></li>
-        <li><span class="when">Way before</span><span>Research @&nbsp;Warwick</span></li>
-        <li><span class="when">Back in the day</span><span>Research @&nbsp;IIT&nbsp;Madras</span></li>
-        <li><span class="when">Way way back</span><span>Competitive Fortnite</span></li>
-      </ol>
+      <section class="intro" aria-label="Introduction">
+        <p>Hi! Here’s my background in less than 60 seconds: kicked things off playing competitive Fortnite at&nbsp;13. Unfortunately couldn’t make it pro. So, dabbled in some competitive maths in high school, placing top 20 in India once and top 10 twice. Graduated high school as valedictorian at 16, ranking 4th in India. I took a year out to do some maths research and play some chess. Generalised some modular congruences and became a <a href="https://worldchess.com/@anshpincha9594" target="_blank" rel="noopener">FIDE OA International Master</a>.</p>
+
+        <p>Came to the United Kingdom to realise my passion for maths. Spent my first year at university doing more research trying to break sports betting. Made money. Got banned. Decided to try the real markets and joined <a href="https://www.janestreet.com/" target="_blank" rel="noopener">Jane Street</a> as a quantitative trading intern at 19. Smashed some buttons and made some trades (around the time Jane Street lost ~$15&nbsp;billion in one month). I signed an NDA&nbsp;🤐.</p>
+
+        <!-- To make "Apply here" a link: <a href="URL" target="_blank" rel="noopener">Apply here</a>. -->
+        <p>Since then, I’ve been very excited about industrial intelligence. I co-founded Parable with my twin brother, <a href="https://yashpincha.com" target="_blank" rel="noopener">Yash Pincha</a>. If changing what gets built in the world sounds interesting to you, we invite talented people to spend 1 week at our London office, all expenses paid + a stipend. Apply here.</p>
+      </section>
+
+      <section class="beliefs" aria-labelledby="beliefs-heading">
+        <h2 id="beliefs-heading">Some things I firmly believe:</h2>
+        <ol>
+          <li>I have been lucky to have figured out the meaning of life at 20. Objectively, it is to understand what you want macroscopically and to do whatever you can to make it happen. There is no right answer for what you want, only the right intensity in getting it. It can be as simple as “family”. But do everything you can to have a <span class="nowrap">1-of-1</span> family. For me, I want glory.</li>
+          <li>Mild narcissism is good.</li>
+          <li>If you have the privilege of capability, it is your responsibility to exploit it to its fullest extent.</li>
+          <li>The Kardashev Scale is a great normative vector for civilisation.</li>
+          <li>From dust you were made and to dust you shall return.</li>
+        </ol>
+      </section>
 
       <!--
-        Writing: paste this back in once there are posts, one <li> per post,
-        newest first.
+        Timeline, newest at the top. Hidden for now: to show it, delete the
+        comment markers above this note and below the closing </section>.
 
-        <section class="section" aria-labelledby="writing">
-          <h2 id="writing">Writing</h2>
-          <ul class="items">
+      <section class="timeline" aria-label="Timeline">
+        <ol>
+          <li>
+            <h3>Towards Kardashev&nbsp;I</h3>
+            <p>Coming soon.</p>
+          </li>
+          <li>
+            <h3>Quant Trading @&nbsp;Jane&nbsp;Street</h3>
+            <p>Equities and fixed income. Trained some models, smashed some buttons, met some awesome people.</p>
+          </li>
+          <li>
+            <h3>Research @&nbsp;Warwick and UChicago</h3>
+            <p>Betting on sports. Getting banned. And the minimum regularity required for identifiability in non-parametric latent variable models.</p>
+          </li>
+          <li>
+            <h3>Research @&nbsp;IIT&nbsp;Madras</h3>
+            <p>Generalised modular congruences for primality testing, novel approximate prime <span class="nowrap">2-tuple</span> counting functions and the asymptotics of the expected number of real zeros of random polynomials.</p>
+          </li>
+          <li>
+            <h3>Competitive Fortnite</h3>
+            <p>Top 200 in the Middle East.</p>
+          </li>
+        </ol>
+      </section>
+      -->
+
+      <!--
+        Writing: once there are posts, add a section like this one, one <li>
+        per post, newest first.
+
+        <section class="writing" aria-labelledby="writing-heading">
+          <h2 id="writing-heading">Writing</h2>
+          <ol class="history">
             <li>
-              <a href="https://anshpincha.substack.com/p/..." target="_blank" rel="noopener">Post title</a>
-              <p>January 2027</p>
+              <p class="when">January 2027</p>
+              <h3 class="what"><a href="https://anshpincha.substack.com/p/..." target="_blank" rel="noopener">Post title</a></h3>
             </li>
-          </ul>
+          </ol>
         </section>
       -->
     </main>
@@ -126,6 +167,32 @@
       });
       system.addEventListener("change", label);
       label();
+    })();
+
+    // On laptops and bigger screens the page never scrolls: when it is
+    // taller than the window, it is scaled down evenly (text, margins and
+    // all) until it fits, so it looks the same, just smaller. Phones
+    // scroll as usual.
+    (function () {
+      var root = document.documentElement;
+      var page = document.querySelector(".page");
+      var wide = matchMedia("(min-width: 48rem)");
+      var queued = false;
+
+      function fit() {
+        queued = false;
+        page.style.zoom = "";
+        if (!wide.matches) return;
+        var scale = root.clientHeight / page.offsetHeight;
+        if (scale < 1) page.style.zoom = (Math.floor(scale * 1000) / 1000).toString();
+      }
+      function queue() {
+        if (!queued) { queued = true; requestAnimationFrame(fit); }
+      }
+
+      fit();
+      addEventListener("resize", queue);
+      if (document.fonts) document.fonts.ready.then(fit);
     })();
   </script>
 </body>
