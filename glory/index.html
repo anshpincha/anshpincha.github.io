@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Glory · Ansh Pincha</title>
+  <meta name="description" content="Thomas Hobbes compares the passions to a race: the end of chapter 9 of The Elements of Law (1640).">
+  <link rel="canonical" href="https://anshpincha.github.io/glory/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://anshpincha.github.io/glory/">
+  <meta property="og:site_name" content="Ansh Pincha">
+  <meta property="og:title" content="Glory">
+  <meta property="og:description" content="Thomas Hobbes compares the passions to a race: the end of chapter 9 of The Elements of Law (1640).">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    // Light or dark: follow the system unless the visitor has picked one.
+    try {
+      var mode = localStorage.getItem("mode");
+      if (mode === "light" || mode === "dark") document.documentElement.dataset.mode = mode;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <p class="name"><a href="/">Ansh Pincha</a></p>
+      <div class="tools">
+        <nav class="links" aria-label="Elsewhere">
+          <a href="https://anshpincha.github.io/p-takeoff/" target="_blank" rel="noopener">p(takeoff)</a>
+          <a href="https://x.com/anshpincha" target="_blank" rel="me noopener">Twitter</a>
+          <a href="https://www.linkedin.com/in/anshpincha" target="_blank" rel="me noopener">LinkedIn</a>
+        </nav>
+        <button class="mode" type="button" aria-label="Switch colour mode">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Text as printed in The English Works of Thomas Hobbes, vol. IV (1840), pp. 52–53. -->
+      <figure class="passage">
+        <figcaption>
+          Thomas Hobbes, The Elements of Law (1640), Part&nbsp;I: Human Nature, the end of chapter&nbsp;9.
+          From The English Works of Thomas Hobbes, vol.&nbsp;IV (1840), on <a href="https://www.gutenberg.org/cache/epub/74236/pg74236-images.html#:~:text=To%20endeavour%2C%20is,54" target="_blank" rel="noopener">Project Gutenberg</a>.
+        </figcaption>
+        <blockquote cite="https://www.gutenberg.org/cache/epub/74236/pg74236-images.html#:~:text=To%20endeavour%2C%20is,54">
+          <p>The comparison of the life of man to a race, though it hold not in every part, yet it holdeth so well for this our purpose, that we may thereby both see and remember almost all the passions before mentioned. But this race we must suppose to have no other goal, nor other garland, but being foremost, and in it:</p>
+          <ul class="race">
+            <li>To endeavour, is <em>appetite</em>.</li>
+            <li>To be remiss, is <em>sensuality</em>.</li>
+            <li>To consider them behind, is <em class="glory">glory</em>.</li>
+            <li>To consider them before, is <em>humility</em>.</li>
+            <li>To lose ground with looking back, <em>vain glory</em>.</li>
+            <li>To be holden, <em>hatred</em>.</li>
+            <li>To turn back, <em>repentance</em>.</li>
+            <li>To be in breath, <em>hope</em>.</li>
+            <li>To be weary, <em>despair</em>.</li>
+            <li>To endeavour to overtake the next, <em>emulation</em>.</li>
+            <li>To supplant or overthrow, <em>envy</em>.</li>
+            <li>To resolve to break through a stop foreseen, <em>courage</em>.</li>
+            <li>To break through a sudden stop, <em>anger</em>.</li>
+            <li>To break through with ease, <em>magnanimity</em>.</li>
+            <li>To lose ground by little hindrances, <em>pusillanimity</em>.</li>
+            <li>To fall on the sudden, is <em>disposition to weep</em>.</li>
+            <li>To see another fall, is <em>disposition to laugh</em>.</li>
+            <li>To see one out-gone whom we would not, is <em>pity</em>.</li>
+            <li>To see one out-go whom we would not, is <em>indignation</em>.</li>
+            <li>To hold fast by another, is <em>to love</em>.</li>
+            <li>To carry him on that so holdeth, is <em>charity</em>.</li>
+            <li>To hurt one’s-self for haste, is <em>shame</em>.</li>
+            <li>Continually to be out-gone, is <em>misery</em>.</li>
+            <li>Continually to out-go the next before, is <em>felicity</em>.</li>
+            <li>And to forsake the course, is <em>to die</em>.</li>
+          </ul>
+        </blockquote>
+      </figure>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.querySelector(".mode");
+      var system = matchMedia("(prefers-color-scheme: dark)");
+
+      function current() {
+        return root.dataset.mode || (system.matches ? "dark" : "light");
+      }
+      function label() {
+        var next = current() === "dark" ? "light" : "dark";
+        button.setAttribute("aria-label", "Switch to " + next + " mode");
+        button.title = "Switch to " + next + " mode";
+      }
+
+      button.addEventListener("click", function () {
+        var next = current() === "dark" ? "light" : "dark";
+        // Picking what the system already shows means "follow the system" again.
+        var matchesSystem = next === (system.matches ? "dark" : "light");
+        try {
+          if (matchesSystem) localStorage.removeItem("mode");
+          else localStorage.setItem("mode", next);
+        } catch (e) {}
+        if (matchesSystem) delete root.dataset.mode;
+        else root.dataset.mode = next;
+        label();
+      });
+      system.addEventListener("change", label);
+      label();
+    })();
+  </script>
+</body>
+</html>

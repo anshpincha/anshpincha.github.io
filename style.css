@@ -26,6 +26,8 @@
   --bg: #f9f4e8;
   --fg: #24221e;
   --muted: #6d675b;
+  --glory: #6d28d9;                    /* the glowing word on the glory page */
+  --glow: rgb(139 92 246 / 0.5);
   color-scheme: light;
 }
 
@@ -34,6 +36,10 @@
     --bg: #0a0f1a;
     --fg: #ebe8e1;
     --muted: #8a92a2;
+  --glory: #c4b0ff;
+  --glow: rgb(150 110 255 / 0.85);
+    --glory: #c4b0ff;
+    --glow: rgb(150 110 255 / 0.85);
     color-scheme: dark;
   }
 }
@@ -42,6 +48,8 @@
   --bg: #0a0f1a;
   --fg: #ebe8e1;
   --muted: #8a92a2;
+  --glory: #c4b0ff;
+  --glow: rgb(150 110 255 / 0.85);
   color-scheme: dark;
 }
 
@@ -107,9 +115,19 @@ header {
   text-transform: uppercase;
 }
 
-h1 {
+.name {
   font: inherit;
   font-weight: 500;
+}
+
+/* On other pages the name links back home. */
+.name a {
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.name a:hover {
+  opacity: 0.6;
 }
 
 .tools,
@@ -251,6 +269,40 @@ main h2 {
 /* Keeps words like "2-tuple" on one line. */
 .nowrap {
   white-space: nowrap;
+}
+
+/* A quoted passage (the glory page): where it is from, then the text.
+   As in the printed book, the name of each passion stands out. */
+
+.passage figcaption {
+  color: var(--muted);
+}
+
+.passage blockquote {
+  margin-top: 2em;
+}
+
+.passage blockquote > * + * {
+  margin-top: 1em;
+}
+
+.race {
+  list-style: none;
+  color: var(--muted);
+}
+
+.race em {
+  font-style: normal;
+  color: var(--fg);
+}
+
+/* "glory" itself glows purple. */
+.race .glory {
+  color: var(--glory);
+  text-shadow:
+    0 0 0.2em var(--glow),
+    0 0 0.6em var(--glow),
+    0 0 1.4em var(--glow);
 }
 
 /* Lists of dated items, such as the Writing section in index.html
