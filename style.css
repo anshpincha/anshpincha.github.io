@@ -173,6 +173,18 @@ header {
 
 /* The text */
 
+/* Divider (<hr>): a thin rule like the one under the header, with the
+   same space around it. */
+hr {
+  margin: 40px 0;
+  border: 0;
+  border-top: 1px solid var(--fg);
+}
+
+main > hr:last-child {
+  margin-bottom: 0;
+}
+
 main > section + section,
 main > section > * + * {
   margin-top: 1em;
